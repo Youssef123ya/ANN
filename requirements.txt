@@ -1,0 +1,83 @@
+# IBFD Antenna System Requirements
+# Generated: September 4, 2025
+
+# Core scientific computing
+numpy>=1.21.0
+scipy>=1.7.0
+matplotlib>=3.5.0
+pandas>=1.3.0
+
+# Optimization and machine learning
+scikit-learn>=1.0.0
+scikit-optimize>=0.9.0
+optuna>=3.0.0
+
+# Data analysis and visualization
+seaborn>=0.11.0
+plotly>=5.0.0
+dash>=2.0.0
+bokeh>=2.4.0
+
+# Engineering and scientific tools
+sympy>=1.9.0
+control>=0.9.0
+PyNEC>=1.7.3.3
+
+# File I/O and data formats
+h5py>=3.6.0
+netcdf4>=1.5.8
+xlsxwriter>=3.0.0
+openpyxl>=3.0.9
+
+# Geometry and CAD integration
+FreeCAD-python>=0.20.0  # If available
+pythonocc-core>=7.5.1  # If available
+cadquery>=2.1.0        # If available
+
+# Electromagnetic simulation interfaces
+pyaedt>=0.6.0          # ANSYS Electronics Desktop API
+python-cst>=0.1.0      # CST Studio Suite API (if available)
+
+# Parallel processing
+joblib>=1.1.0
+dask>=2022.1.0
+ray>=2.0.0
+
+# Configuration and utilities
+pyyaml>=6.0
+toml>=0.10.2
+click>=8.0.0
+tqdm>=4.62.0
+
+# Testing and quality assurance
+pytest>=6.2.0
+pytest-cov>=3.0.0
+flake8>=4.0.0
+black>=22.0.0
+mypy>=0.910
+
+# Documentation
+sphinx>=4.0.0
+sphinx-rtd-theme>=1.0.0
+nbsphinx>=0.8.8
+
+# Jupyter and interactive development
+jupyter>=1.0.0
+jupyterlab>=3.2.0
+ipywidgets>=7.6.0
+voila>=0.3.0
+
+# Web interface (if needed)
+flask>=2.0.0
+fastapi>=0.75.0
+uvicorn>=0.17.0
+streamlit>=1.15.0
+
+# Optional: Advanced optimization
+pygmo>=2.18.0          # Global optimization
+pymoo>=0.5.0           # Multi-objective optimization
+hyperopt>=0.2.7        # Hyperparameter optimization
+
+# Optional: Machine learning for antenna design
+tensorflow>=2.8.0      # If ML-based optimization is used
+torch>=1.11.0          # Alternative ML framework

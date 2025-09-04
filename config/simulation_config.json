@@ -1,0 +1,146 @@
+{
+  "project_info": {
+    "name": "High-Isolation IBFD Antenna System",
+    "version": "1.0.0",
+    "author": "AI Developer",
+    "date": "2025-09-04",
+    "description": "5G IBFD antenna system with >65 dB isolation"
+  },
+  "frequency_range": {
+    "start": 5.2e9,
+    "stop": 5.8e9,
+    "center": 5.5e9,
+    "points": 601,
+    "bandwidth": 0.6e9
+  },
+  "antenna_specs": {
+    "element_size": 0.027,
+    "element_spacing": 0.054,
+    "total_width": 0.060,
+    "total_length": 0.168,
+    "max_height": 0.027,
+    "tx_rx_separation": 0.084,
+    "num_tx_elements": 4,
+    "num_rx_elements": 4,
+    "polarizations": ["+45", "-45", "+45", "-45", "+45", "-45", "+45", "-45"]
+  },
+  "material_properties": {
+    "aluminum": {
+      "conductivity": 3.56e7,
+      "name": "Aluminum",
+      "type": "conductor"
+    },
+    "substrate": {
+      "permittivity": 4.0,
+      "loss_tangent": 0.005,
+      "thickness": 0.0016,
+      "name": "FR4_Modified",
+      "type": "dielectric"
+    },
+    "copper": {
+      "conductivity": 5.8e7,
+      "thickness": 0.000035,
+      "name": "Copper",
+      "type": "conductor"
+    }
+  },
+  "isolation_structure": {
+    "height": 0.025,
+    "width": 0.005,
+    "length": 0.060,
+    "material": "aluminum",
+    "type": "metallic_barrier",
+    "position": {
+      "x": 0.030,
+      "y": 0.084,
+      "z": 0.0135
+    }
+  },
+  "ebg_structure": {
+    "type": "mushroom",
+    "period": 0.015,
+    "patch_size": 0.012,
+    "gap_width": 0.001,
+    "via_diameter": 0.0005,
+    "substrate_height": 0.0016,
+    "target_frequency": 5.5e9
+  },
+  "performance_targets": {
+    "min_isolation": 65.0,
+    "max_vswr": 2.0,
+    "min_xpd": 20.0,
+    "target_beamwidth": 60.0,
+    "min_efficiency": 0.8,
+    "min_gain": 8.0,
+    "max_sidelobe_level": -20.0,
+    "min_front_to_back_ratio": 20.0
+  },
+  "simulation_settings": {
+    "mesh_frequency": 6.0e9,
+    "max_elements_per_wavelength": 20,
+    "convergence_criteria": {
+      "max_delta_s": 0.02,
+      "max_passes": 20,
+      "min_passes": 1,
+      "min_converged_passes": 1
+    },
+    "solver_type": "driven_modal",
+    "boundary_conditions": {
+      "pml_layers": 8,
+      "air_box_padding": 0.25
+    }
+  },
+  "optimization_parameters": {
+    "method": "differential_evolution",
+    "max_iterations": 100,
+    "population_size": 15,
+    "tolerance": 1e-6,
+    "bounds": {
+      "element_size": [0.020, 0.035],
+      "element_spacing": [0.045, 0.065],
+      "barrier_height": [0.015, 0.027],
+      "barrier_width": [0.003, 0.010],
+      "ebg_period": [0.010, 0.025],
+      "ebg_patch_size": [0.008, 0.018]
+    }
+  },
+  "fabrication_specs": {
+    "pcb_layers": 4,
+    "via_sizes": [0.2, 0.3, 0.5],
+    "trace_widths": {
+      "50ohm": 2.8,
+      "power": 1.0,
+      "ground": 0.5
+    },
+    "tolerances": {
+      "dimensional": 0.1,
+      "electrical": 0.05,
+      "material": 0.02
+    },
+    "manufacturing": {
+      "cnc_machining": true,
+      "pcb_fabrication": true,
+      "surface_mount": true,
+      "through_hole": true
+    }
+  },
+  "testing_requirements": {
+    "s_parameters": {
+      "frequency_points": 601,
+      "calibration": "SOLT",
+      "connector_type": "SMA",
+      "measurement_setup": "8-port_VNA"
+    },
+    "radiation_patterns": {
+      "angular_resolution": 1.0,
+      "frequency_points": [5.2e9, 5.5e9, 5.8e9],
+      "polarizations": ["copol", "xpol"],
+      "chamber_type": "anechoic"
+    },
+    "environmental": {
+      "temperature_range": [-40, 85],
+      "humidity_range": [5, 95],
+      "vibration": "MIL-STD-810G"
+    }
+  }
+}
